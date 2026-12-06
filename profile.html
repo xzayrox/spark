@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark — Mon Profil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <header class="topbar watch-topbar">
+        <div class="watch-topbar-left">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                        <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+                    </svg>
+                </div>
+                <span>Spark</span>
+            </a>
+        </div>
+
+        <div class="topbar-actions">
+            <div class="karma-badge">
+                <span>⚡</span>
+                <strong id="profile-top-energy">20</strong>
+            </div>
+
+            <a href="index.html" class="btn-outline">← Accueil</a>
+
+            <button type="button" class="btn-outline danger" id="profile-logout-btn">
+                Déconnexion
+            </button>
+        </div>
+    </header>
+
+    <main class="profile-page-container">
+        <section class="profile-banner-card">
+            <div class="profile-identity">
+                <div class="profile-page-avatar" id="profile-page-avatar">N</div>
+                <div class="profile-identity-meta">
+                    <div class="profile-name-line">
+                        <h1 id="profile-display-name">@Créateur</h1>
+                        <span class="role-pill user" id="profile-role-badge">user</span>
+                    </div>
+                    <p class="profile-rank" id="profile-rank-text">Découvreur Bronze • 20 ⚡ Énergie</p>
+                    <p class="profile-bio-preview" id="profile-bio-preview">Aucune bio définie pour le moment.</p>
+                </div>
+            </div>
+
+            <div class="profile-stats-grid">
+                <div class="p-stat-card">
+                    <span class="p-stat-value" id="profile-stat-videos">0</span>
+                    <span class="p-stat-label">Vidéos publiées</span>
+                </div>
+                <div class="p-stat-card">
+                    <span class="p-stat-value" id="profile-stat-sparks">0</span>
+                    <span class="p-stat-label">Sparks reçus</span>
+                </div>
+                <div class="p-stat-card">
+                    <span class="p-stat-value" id="profile-stat-energy">20</span>
+                    <span class="p-stat-label">Énergie</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="profile-grid-layout">
+            <section class="profile-card">
+                <h2>Modifier mon profil</h2>
+                <p class="modal-subtitle">Change ton pseudo, ta photo de profil ou ta présentation.</p>
+
+                <form class="upload-form" id="profile-info-form">
+                    <div class="form-group">
+                        <label>Photo / Avatar</label>
+                        <div class="avatar-picker-row">
+                            <label class="btn-outline" for="avatar-file-input">
+                                Importer une image
+                            </label>
+                            <input type="file" id="avatar-file-input" accept="image/*" hidden>
+                            <button type="button" class="btn-outline" id="reset-avatar-btn">
+                                Utiliser l'initiale
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-username">Pseudo créateur</label>
+                        <input type="text" id="edit-username" maxlength="25" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-bio">Bio</label>
+                        <textarea id="edit-bio" rows="3" maxlength="220" placeholder="Parle brièvement de tes créations, ton style, tes projets..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary full-width" id="save-profile-btn">
+                        Enregistrer les modifications
+                    </button>
+                </form>
+            </section>
+
+            <section class="profile-card">
+                <h2>Sécurité du compte</h2>
+                <p class="modal-subtitle">Met à jour ton adresse e-mail ou ton mot de passe.</p>
+
+                <form class="upload-form" id="security-form">
+                    <div class="form-group">
+                        <label for="edit-email">Adresse e-mail</label>
+                        <input type="email" id="edit-email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-password">Nouveau mot de passe (laisser vide si inchangé)</label>
+                        <input type="password" id="edit-password" minlength="6" placeholder="••••••••">
+                    </div>
+
+                    <button type="submit" class="btn-outline full-width" id="save-security-btn">
+                        Mettre à jour la sécurité
+                    </button>
+                </form>
+
+                <div class="profile-boost-box">
+                    <h3>Boost par l'entraide</h3>
+                    <p class="modal-subtitle">Échange 50 ⚡ pour passer une vidéo À la une.</p>
+                    <button type="button" class="btn-primary full-width" id="profile-boost-btn">
+                        Activer un Boost (50 ⚡)
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <section class="profile-card profile-videos-section">
+            <h2>Mes vidéos publiées</h2>
+            <div id="profile-my-videos" class="profile-videos-list"></div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./profile.js"></script>
+</body>
+</html>

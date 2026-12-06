@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark — Lecture vidéo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <header class="topbar watch-topbar">
+        <div class="watch-topbar-left">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                        <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+                    </svg>
+                </div>
+                <span>Spark</span>
+            </a>
+
+            <form id="watch-search-form" class="search-form watch-search-form" role="search">
+                <input type="search" id="watch-search-input" placeholder="Rechercher une vidéo ou un créateur..." aria-label="Rechercher">
+                <button type="submit" class="search-btn" aria-label="Rechercher">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <div class="topbar-actions">
+            <div class="karma-badge" title="Gagne de l'énergie en laissant des retours constructifs">
+                <span>⚡</span>
+                <strong id="watch-user-energy">20</strong>
+            </div>
+
+            <a href="index.html" class="btn-outline">← Accueil</a>
+
+            <div class="auth-controls" id="watch-auth-controls">
+                <a href="auth.html" class="btn-outline">Connexion</a>
+            </div>
+
+            <div class="user-menu hidden" id="watch-user-menu">
+                <a href="profile.html" class="user-avatar-btn" id="watch-profile-link">
+                    <span class="avatar-circle" id="watch-header-avatar">N</span>
+                    <span id="watch-header-username">Créateur</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="watch-container">
+        <div class="watch-main-col">
+            <div class="video-stage">
+                <video id="watch-video-player" controls playsinline preload="metadata"></video>
+            </div>
+
+            <div class="watch-header-block">
+                <div class="watch-badges-row">
+                    <span class="watch-cat-pill" id="watch-category">Catégorie</span>
+                    <span class="watch-boost-pill hidden" id="watch-boost-badge">À la une</span>
+                </div>
+
+                <h1 class="watch-title" id="watch-title">Chargement de la vidéo...</h1>
+
+                <div class="watch-meta-bar">
+                    <div class="watch-creator-box">
+                        <div class="watch-creator-avatar" id="watch-creator-avatar">C</div>
+                        <div>
+                            <a href="#" class="watch-creator-name" id="watch-creator-name">@Créateur</a>
+                            <div class="watch-sub-stats" id="watch-date-views">Publié • 0 vues</div>
+                        </div>
+                    </div>
+
+                    <div class="watch-actions">
+                        <button type="button" class="spark-btn-large" id="watch-spark-btn">
+                            <span>✦</span>
+                            <span>Spark</span>
+                            <strong id="watch-spark-count">0</strong>
+                        </button>
+
+                        <button type="button" class="btn-primary" id="watch-support-btn">
+                            Soutenir
+                        </button>
+
+                        <button type="button" class="btn-outline" id="watch-share-btn">
+                            Partager
+                        </button>
+
+                        <button type="button" class="btn-outline danger" id="watch-report-btn">
+                            Signaler
+                        </button>
+
+                        <button type="button" class="btn-outline danger hidden" id="watch-delete-btn">
+                            Supprimer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="watch-description-box">
+                <h3>Description & points sur lesquels le créateur veut des retours</h3>
+                <p id="watch-description"></p>
+            </div>
+
+            <div class="ad-slot-banner" style="width: 100%; margin: 1.25rem 0;">
+                <div class="ad-box" id="ad-banner-watch">
+                    <span class="ad-label">Sponsor</span>
+                    <p>Soutiens l'hébergement vidéo des créateurs indépendants sur Spark.</p>
+                </div>
+            </div>
+
+            <section class="watch-comments-section">
+                <div class="comments-header">
+                    <h2>Retours constructifs (<span id="watch-comment-count">0</span>)</h2>
+                    <span class="comments-hint">+10 ⚡ pour le membre dont le retour est validé comme utile</span>
+                </div>
+
+                <form class="comment-form" id="watch-comment-form">
+                    <input type="text" id="watch-comment-author" placeholder="Ton pseudo" maxlength="25" required>
+                    <input type="text" id="watch-comment-input" placeholder="Donne un retour honnête et utile (rythme, son, montage, idée...)" maxlength="300" required>
+                    <button type="submit" class="btn-primary">Envoyer</button>
+                </form>
+
+                <div class="comments-list" id="watch-comments-list"></div>
+            </section>
+        </div>
+
+        <aside class="watch-sidebar-col">
+            <h3 class="sidebar-heading">À découvrir ensuite</h3>
+            <div class="up-next-list" id="watch-up-next-list"></div>
+        </aside>
+    </main>
+
+    <div class="modal-overlay" id="support-modal" aria-hidden="true" role="dialog" aria-labelledby="support-modal-title">
+        <div class="modal-content small-modal-box">
+            <button type="button" class="modal-close" id="close-support-btn" aria-label="Fermer">✕</button>
+            <h2 id="support-modal-title">Soutenir le créateur</h2>
+            <p class="modal-subtitle" id="support-creator-label">Encourage directement ce créateur.</p>
+
+            <form id="support-form" class="upload-form">
+                <div class="form-group">
+                    <label>Montant rapide</label>
+                    <div class="tip-presets">
+                        <button type="button" class="btn-outline tip-preset-btn" data-amount="2">2 €</button>
+                        <button type="button" class="btn-outline tip-preset-btn active" data-amount="5">5 €</button>
+                        <button type="button" class="btn-outline tip-preset-btn" data-amount="10">10 €</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="support-amount">Montant (€)</label>
+                    <input type="number" id="support-amount" min="1" max="500" step="0.5" value="5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="support-message">Message d'encouragement (optionnel)</label>
+                    <input type="text" id="support-message" maxlength="140" placeholder="Super boulot, continue !">
+                </div>
+
+                <button type="submit" class="btn-primary full-width" id="submit-support-btn">
+                    Envoyer le soutien
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="report-modal" aria-hidden="true" role="dialog" aria-labelledby="report-modal-title">
+        <div class="modal-content small-modal-box">
+            <button type="button" class="modal-close" id="close-report-btn" aria-label="Fermer">✕</button>
+            <h2 id="report-modal-title">Signaler cette vidéo</h2>
+            <p class="modal-subtitle">Aide la modération à garder Spark sain et respectueux.</p>
+
+            <form id="report-form" class="upload-form">
+                <div class="form-group">
+                    <label for="report-reason">Motif du signalement *</label>
+                    <select id="report-reason" required>
+                        <option value="">-- Choisir un motif --</option>
+                        <option value="Contenu choquant ou violent">Contenu choquant ou violent</option>
+                        <option value="Harcèlement ou haine">Harcèlement ou propos haineux</option>
+                        <option value="Spam ou arnaque">Spam, arnaque ou lien trompeur</option>
+                        <option value="Droits d'auteur / vol de vidéo">Contenu volé sans autorisation</option>
+                        <option value="Autre">Autre problème</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="report-details">Précisions (optionnel)</label>
+                    <textarea id="report-details" rows="2" maxlength="250" placeholder="Contexte ou horodatage..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary full-width">Envoyer le signalement</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./watch.js"></script>
+</body>
+</html>

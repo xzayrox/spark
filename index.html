@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Spark — La plateforme vidéo indépendante qui met en avant les petits créateurs grâce à un algorithme équitable et à l'entraide honnête.">
+    <title>Spark — L'étincelle des petits créateurs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <a href="index.html" class="logo" id="logo-reset">
+                    <div class="logo-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+                        </svg>
+                    </div>
+                    <span>Spark</span>
+                    <span class="beta-tag">BÊTA</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Navigation principale">
+                <div class="nav-section">
+                    <span class="nav-section-title">Explorer</span>
+                    <button type="button" class="nav-item active" data-tab="new">
+                        <span class="nav-icon">✦</span>
+                        <span>Premières Étincelles</span>
+                    </button>
+                    <button type="button" class="nav-item" data-tab="hot">
+                        <span class="nav-icon">🔥</span>
+                        <span>En Fusion</span>
+                    </button>
+                    <button type="button" class="nav-item" data-tab="needs-help">
+                        <span class="nav-icon">💬</span>
+                        <span>Besoin d'avis</span>
+                    </button>
+                    <button type="button" class="nav-item" id="random-spark-btn">
+                        <span class="nav-icon">🎲</span>
+                        <span>Pépite aléatoire</span>
+                    </button>
+                </div>
+
+                <div class="nav-divider"></div>
+
+                <div class="nav-section" id="category-filters">
+                    <span class="nav-section-title">Catégories</span>
+                    <button type="button" class="nav-item cat-pill active" data-category="Tout">
+                        <span>Toutes les vidéos</span>
+                    </button>
+                    <button type="button" class="nav-item cat-pill" data-category="Gaming">
+                        <span>Gaming</span>
+                    </button>
+                    <button type="button" class="nav-item cat-pill" data-category="Musique">
+                        <span>Musique</span>
+                    </button>
+                    <button type="button" class="nav-item cat-pill" data-category="Tech">
+                        <span>Tech & Code</span>
+                    </button>
+                    <button type="button" class="nav-item cat-pill" data-category="Création">
+                        <span>Création & Art</span>
+                    </button>
+                    <button type="button" class="nav-item cat-pill" data-category="Vlog">
+                        <span>Vlog & Humour</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" id="footer-algo-link">Notre algorithme</a>
+                <a href="#" id="footer-rules-link">Charte d'entraide</a>
+                <a href="#" id="footer-cgu-link">CGU & Confidentialité</a>
+            </div>
+        </aside>
+
+        <div class="app-main">
+            <header class="topbar">
+                <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">☰</button>
+
+                <div class="topbar-search">
+                    <form id="search-form" class="search-form" role="search">
+                        <input type="search" id="search-input" placeholder="Rechercher une vidéo ou un créateur..." aria-label="Rechercher">
+                        <button type="submit" class="search-btn" aria-label="Rechercher">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="karma-badge" id="karma-info-btn" title="Gagne de l'énergie en laissant des retours constructifs">
+                        <span>⚡</span>
+                        <strong id="user-energy">20</strong>
+                    </div>
+
+                    <button type="button" class="btn-outline hidden" id="open-admin-btn">
+                        Modération
+                    </button>
+
+                    <button type="button" class="btn-primary" id="open-upload-btn">
+                        + Publier
+                    </button>
+
+                    <div class="auth-controls" id="auth-controls">
+                        <a href="auth.html" class="btn-outline" id="open-auth-btn">Connexion</a>
+                    </div>
+
+                    <div class="user-menu hidden" id="user-menu">
+                        <button type="button" class="user-avatar-btn" id="open-profile-btn">
+                            <span class="avatar-circle" id="header-avatar">N</span>
+                            <span id="header-username">Créateur</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-area">
+                <section class="editorial-banner" id="hero-banner">
+                    <div class="editorial-text">
+                        <h1>Chaque grand créateur a commencé par une <span>étincelle</span>.</h1>
+                        <p>Zéro favoritisme lié à la taille de la chaîne. Toutes les vidéos démarrent à égalité et progressent grâce aux retours constructifs de la communauté.</p>
+                    </div>
+                    <button type="button" class="hero-dismiss" id="dismiss-hero-btn" aria-label="Fermer">✕</button>
+                </section>
+
+                <div class="ad-slot-banner" style="width: 100%; margin: 0 0 1.5rem;">
+                    <div class="ad-box" id="ad-banner-top">
+                        <span class="ad-label">Sponsor</span>
+                        <p>Espace publicitaire éthique — Finance l'hébergement vidéo gratuit pour les créateurs.</p>
+                    </div>
+                </div>
+
+                <div class="feed-header">
+                    <h2 id="current-feed-title">Premières Étincelles</h2>
+                </div>
+
+                <div class="video-grid" id="video-grid"></div>
+
+                <div class="load-more-wrapper">
+                    <button type="button" class="btn-outline" id="load-more-btn">Afficher plus de vidéos</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="upload-modal" aria-hidden="true" role="dialog" aria-labelledby="upload-modal-title">
+        <div class="modal-content upload-modal-box">
+            <button type="button" class="modal-close" id="close-upload-btn" aria-label="Fermer">✕</button>
+            <h2 id="upload-modal-title">Publier une vidéo</h2>
+            <p class="modal-subtitle">Tu conserves 100 % des droits sur ta création.</p>
+
+            <form class="upload-form" id="upload-form">
+                <div class="form-group">
+                    <label for="video-file-input">Fichier vidéo (.mp4, .webm — 100 Mo max)</label>
+                    <label class="file-dropzone" for="video-file-input" id="dropzone-area">
+                        <span class="dropzone-icon">🎬</span>
+                        <span id="file-name-display">Glisse ta vidéo ici ou clique pour parcourir</span>
+                        <input type="file" id="video-file-input" accept="video/mp4,video/webm" hidden>
+                    </label>
+                </div>
+
+                <div class="upload-progress hidden" id="upload-progress-container">
+                    <div class="progress-label">
+                        <span id="upload-status-text">Envoi en cours...</span>
+                        <span id="upload-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="upload-progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="upload-title">Titre *</label>
+                        <input type="text" id="upload-title" maxlength="80" placeholder="Titre de ta vidéo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="upload-cat">Catégorie *</label>
+                        <select id="upload-cat">
+                            <option value="Gaming">Gaming</option>
+                            <option value="Musique">Musique</option>
+                            <option value="Tech">Tech & Code</option>
+                            <option value="Création">Création & Art</option>
+                            <option value="Vlog">Vlog & Humour</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="upload-creator">Créateur *</label>
+                    <input type="text" id="upload-creator" maxlength="30" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="upload-desc">Description & points à améliorer</label>
+                    <textarea id="upload-desc" rows="2" maxlength="400" placeholder="Sur quels aspects veux-tu des retours ?"></textarea>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="upload-terms" required>
+                    <label for="upload-terms">Je certifie être l'auteur original de cette vidéo.</label>
+                </div>
+
+                <button type="submit" class="btn-primary full-width" id="submit-upload-btn">
+                    Publier maintenant
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="profile-modal" aria-hidden="true" role="dialog" aria-labelledby="profile-modal-title">
+        <div class="modal-content medium-modal-box">
+            <button type="button" class="modal-close" id="close-profile-btn" aria-label="Fermer">✕</button>
+            <div class="profile-header">
+                <div class="profile-avatar-large" id="profile-avatar-large">N</div>
+                <div>
+                    <h2 id="profile-modal-title">@Créateur</h2>
+                    <p class="profile-rank" id="profile-rank-badge">Découvreur Bronze • 20 ⚡ Énergie</p>
+                </div>
+                <button type="button" class="btn-outline danger" id="logout-btn">Déconnexion</button>
+            </div>
+
+            <div class="profile-stats-grid">
+                <div class="p-stat-card">
+                    <span class="p-stat-value" id="stat-my-videos">0</span>
+                    <span class="p-stat-label">Vidéos</span>
+                </div>
+                <div class="p-stat-card">
+                    <span class="p-stat-value" id="stat-my-sparks">0</span>
+                    <span class="p-stat-label">Sparks reçus</span>
+                </div>
+                <div class="p-stat-card">
+                    <span class="p-stat-value" id="stat-my-energy">20</span>
+                    <span class="p-stat-label">Énergie</span>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h3>Mise en avant par l'entraide</h3>
+                <p class="modal-subtitle">Échange 50 ⚡ gagnés en aidant les autres pour placer ta vidéo À la une.</p>
+                <button type="button" class="btn-primary" id="redeem-energy-btn">
+                    Activer un Boost (50 ⚡)
+                </button>
+            </div>
+
+            <div class="profile-section">
+                <h3>Mes publications</h3>
+                <div id="profile-videos-list" class="profile-videos-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="info-modal" aria-hidden="true" role="dialog" aria-labelledby="info-modal-title">
+        <div class="modal-content medium-modal-box">
+            <button type="button" class="modal-close" id="close-info-btn" aria-label="Fermer">✕</button>
+            <h2 id="info-modal-title">Informations</h2>
+            <div id="info-modal-body" class="info-modal-body"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="admin-modal" aria-hidden="true" role="dialog" aria-labelledby="admin-modal-title">
+        <div class="modal-content player-modal-box">
+            <button type="button" class="modal-close" id="close-admin-btn" aria-label="Fermer">✕</button>
+            <h2 id="admin-modal-title">Modération & Administration</h2>
+            <p class="modal-subtitle">Gestion des vidéos, des signalements, des membres et des publicités.</p>
+
+            <div class="admin-tabs">
+                <button type="button" class="admin-tab active" data-admin-tab="videos">Vidéos & À la une</button>
+                <button type="button" class="admin-tab" data-admin-tab="reports">Signalements (<span id="admin-reports-count">0</span>)</button>
+                <button type="button" class="admin-tab" data-admin-tab="users">Membres & Rôles</button>
+                <button type="button" class="admin-tab" data-admin-tab="ads">Publicités</button>
+            </div>
+
+            <div id="admin-panel-videos" class="admin-panel-section"></div>
+            <div id="admin-panel-reports" class="admin-panel-section hidden"></div>
+            <div id="admin-panel-users" class="admin-panel-section hidden"></div>
+            <div id="admin-panel-ads" class="admin-panel-section hidden">
+                <form id="create-ad-form" class="upload-form" style="margin-top: 0; margin-bottom: 1rem;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ad-sponsor">Annonceur / Sponsor *</label>
+                            <input type="text" id="ad-sponsor" maxlength="40" placeholder="Ex: Atelier Audio" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ad-placement">Emplacement *</label>
+                            <select id="ad-placement">
+                                <option value="feed_banner">Bannière Accueil</option>
+                                <option value="watch_banner">Encart Page Vidéo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="ad-title">Texte de la pub *</label>
+                        <input type="text" id="ad-title" maxlength="110" placeholder="Texte court affiché aux visiteurs" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ad-url">Lien de destination (https://...)</label>
+                        <input type="url" id="ad-url" placeholder="https://exemple.com">
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Ajouter la publicité</button>
+                </form>
+                <div id="admin-ads-list" class="admin-panel-section"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./app.js"></script>
+</body>
+</html>
